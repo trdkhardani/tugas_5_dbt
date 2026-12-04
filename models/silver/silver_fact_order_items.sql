@@ -1,4 +1,4 @@
-{{ config(order_by='order_item_id') }}
+{{ config(order_by=['order_id', 'order_item_id']) }}
 
 WITH source AS (
   SELECT * FROM olist.order_items
@@ -21,7 +21,7 @@ cleaned AS (
 deduplicated AS (
   SELECT
     *,
-    row_number() OVER (PARTITION BY order_item_id ORDER BY order_item_id ASC) AS _row_num
+    row_number() OVER (PARTITION BY order_id, order_item_id ORDER BY order_item_id ASC) AS _row_num
   FROM
     cleaned
 )

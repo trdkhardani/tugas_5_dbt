@@ -7,7 +7,7 @@ WITH source AS (
 
 cleaned AS (
   SELECT
-    CAST(assumeNotNull(trimBoth(order_id)) AS VARCHAR)        AS review_id,
+    CAST(assumeNotNull(trimBoth(review_id)) AS VARCHAR)       AS review_id,
     assumeNotNull(trimBoth(order_id))                      AS order_id,
     toUInt64(assumeNotNull(review_score))                   AS review_score,
     COALESCE(NULLIF(trimBoth(review_comment_title), ''), 'Untitled')  AS review_comment_title,
